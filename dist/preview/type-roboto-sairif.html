@@ -1,0 +1,72 @@
+<!-- @dsCard group="Type" viewport="1280x920" name="Roboto Sairif" subtitle="Composite display face — Cinzel caps · Roboto Slab digits · Roboto Serif body" -->
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;background:hsl(var(--background));min-height:920px;padding:64px 72px;box-sizing:border-box}
+.wordmark{font-size:130px;line-height:1;margin:0 0 40px}
+.row{margin-bottom:36px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:var(--tracking-eyebrow);color:hsl(var(--muted-foreground));margin:0 0 10px}
+.sample{font-family:var(--font-roboto-sairif);font-variation-settings:'opsz' 72,'wdth' 100,'GRAD' 0;font-optical-sizing:auto;font-size:52px;color:hsl(var(--primary));margin:0;line-height:1.25}
+.sample.italic{font-style:italic;color:hsl(43 100% 70%)}
+.note{font-family:var(--font-body);font-size:14px;color:hsl(var(--muted-foreground));max-width:660px;margin:10px 0 0;line-height:1.5}
+.note code{font-family:var(--font-mono);font-size:12px;color:hsl(var(--foreground)/.8)}
+hr{border:none;border-top:1px solid hsl(var(--border)/.4);margin:40px 0}
+.mock{display:flex;gap:20px;flex-wrap:wrap}
+.header-card{flex:1;min-width:280px;background:hsl(var(--card)/.6);border:1px solid hsl(var(--border)/.5);border-radius:var(--radius-lg);padding:20px 22px}
+.header-card .title{font-family:var(--font-roboto-sairif);font-variation-settings:'opsz' 60,'wdth' 100,'GRAD' 0;font-optical-sizing:auto;font-size:26px;color:hsl(var(--primary));margin:0 0 6px}
+.header-card .meta{font-family:var(--font-mono);font-size:12px;color:hsl(var(--muted-foreground))}
+.ladder{display:flex;flex-wrap:wrap;gap:26px;align-items:baseline}
+.ladder span{font-family:var(--font-roboto-sairif);font-variation-settings:'opsz' 48;font-optical-sizing:auto;font-size:34px;color:hsl(var(--primary))}
+</style></head>
+<body>
+<p class="label">Brand display face</p>
+<h1 class="wordmark roboto-sairif-fire">Roboto Sairif</h1>
+
+<div class="row">
+<p class="label">Upright — A–Z from Cinzel, 0–9 from Roboto Slab, rest from Roboto Serif</p>
+<p class="sample">ABCDEFGHIJKLM abcdefghijklm 0123456789</p>
+<p class="note">One real binary per style: the outlines are merged into
+<code>RobotoSairif-Variable.ttf</code>, not spliced at render time with four
+<code>unicode-range</code> rules. The face therefore renders identically in Figma, native
+apps, Office and PDF, and one word pulls one font file instead of three.</p>
+</div>
+
+<div class="row">
+<p class="label">Italic — a real cut: sheared Cinzel &amp; Slab over genuine Roboto Serif Italic</p>
+<p class="sample italic">ABCDEFGHIJKLM abcdefghijklm 0123456789</p>
+<p class="note">Capitals and numerals are sheared to Roboto Serif Italic's −10° inside the
+binary, so the oblique is part of the font rather than a slant the browser fakes — which
+means it survives everywhere a browser isn't. Lowercase and punctuation use the true
+Roboto Serif Italic cut.</p>
+</div>
+
+<div class="row">
+<p class="label">Weight axis — wght 100–900</p>
+<div class="ladder">
+  <span style="font-weight:100">Fuego</span>
+  <span style="font-weight:300">Fuego</span>
+  <span style="font-weight:400">Fuego</span>
+  <span style="font-weight:600">Fuego</span>
+  <span style="font-weight:700">Fuego</span>
+  <span style="font-weight:900">Fuego</span>
+</div>
+<p class="note">Capitals hold their Regular form below wght 400 — Cinzel ships no masters
+lighter than Regular. Numerals and lowercase thin all the way to 100. Optical size
+(<code>opsz</code> 8–144) shapes the Roboto Serif lowercase only; Cinzel and Roboto Slab
+have no optical-size design, so caps and digits stay put by intent.</p>
+</div>
+
+<div class="row">
+<p class="label">Accented capitals — diacritics and advance widths re-fitted to Cinzel</p>
+<p class="sample">ÁÉÍÓÚ ÑÜ ÇÃÕ ŁŚŻ</p>
+</div>
+
+<hr>
+
+<p class="label">In use — chat headers</p>
+<div class="mock">
+<div class="header-card"><p class="title roboto-sairif-fire">Roboto SAI</p><p class="meta">Cortex mode · 16 agents</p></div>
+<div class="header-card"><p class="title">Vent Mode</p><p class="meta">0 85% 50% · blood override</p></div>
+<div class="header-card"><p class="title">Session 929</p><p class="meta">3 messages · updated 2m ago</p></div>
+</div>
+</body></html>

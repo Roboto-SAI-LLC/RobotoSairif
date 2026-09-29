@@ -1,0 +1,7 @@
+Roberto Villarreal Martinez (Roboto SAI)
+
+Upstream projects whose outlines are included:
+
+The Roboto Serif Project Authors (https://github.com/googlefonts/RobotoSerif)
+The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)

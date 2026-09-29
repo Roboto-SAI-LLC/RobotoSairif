@@ -1,0 +1,2 @@
+fonttools[woff,ufo,lxml,unicode]==4.65.0
+brotli

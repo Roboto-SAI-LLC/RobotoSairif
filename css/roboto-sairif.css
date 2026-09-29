@@ -1,0 +1,167 @@
+/**
+ * Roboto Sairif — brand display face for Roboto SAI ("Fuego Eterno")
+ * ---------------------------------------------------------------------------
+ * Self-contained. Drop this file in, point the two url()s at wherever the
+ * binaries live, and use `--font-roboto-sairif` / `.font-roboto-sairif` /
+ * `.roboto-sairif-fire`.
+ *
+ * This supersedes the four `unicode-range` @font-face rules that previously
+ * faked "Roboto Sairif" out of Cinzel + Roboto Slab + Roboto Serif. Those only
+ * ever worked inside a browser; the two real binaries referenced here carry the
+ * merged outlines, so the face also works in Figma, native apps, Office and
+ * PDF, and it no longer needs four font downloads to render one word.
+ *
+ * Axes: wght 100..900 (default 400), opsz 8..144 (default 20).
+ *   A-Z  are Cinzel and hold their Regular form below wght 400 — Cinzel has no
+ *        lighter masters — and are optical-size invariant by design.
+ *   0-9  are Roboto Slab and vary across the full 100..900.
+ *   Everything else is Roboto Serif and responds to both axes.
+ *
+ * `wdth` and `GRAD` are intentionally absent: every brand recipe pinned them to
+ * their defaults, so they were baked in to halve the file size. Declarations
+ * that still list them are harmless — an unknown axis is simply ignored.
+ */
+
+/* ── The face ──────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Roboto Sairif";
+  src:
+    url("../fonts/RobotoSairif-Variable.woff2") format("woff2"),
+    url("../fonts/RobotoSairif-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Sairif";
+  src:
+    url("../fonts/RobotoSairif-Italic-Variable.woff2") format("woff2"),
+    url("../fonts/RobotoSairif-Italic-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── Tokens ────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Full brand name, per the brief. */
+  --font-roboto-sairif: "Roboto Sairif", "Cinzel", "Roboto Serif", serif;
+
+  /* Display family resolves to the same face; kept as its own token so a
+     future display swap does not have to touch every heading rule. */
+  --font-display: var(--font-roboto-sairif);
+
+  /* Aztec Fuego Gradient — gold to fire-orange to blood-red.
+     `--gradient-fire` is retained as the historical alias. */
+  --gradient-aztec-fuego: linear-gradient(
+    135deg,
+    hsl(43 100% 50%) 0%,
+    hsl(16 100% 50%) 50%,
+    hsl(0 85% 45%) 100%
+  );
+  --gradient-fire: var(--gradient-aztec-fuego);
+
+  /* Display-grade optical size. The face is opsz-aware, so headings ask for a
+     display cut and body-size text asks for a text cut. */
+  --sairif-opsz-display: 72;
+  --sairif-opsz-text: 20;
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+
+/**
+ * .font-roboto-sairif — the face at display optical size.
+ * `wdth`/`GRAD` are listed for continuity with existing markup; the merged
+ * binary has no such axes and ignores them.
+ */
+.font-roboto-sairif {
+  font-family: var(--font-roboto-sairif);
+  font-variation-settings: "opsz" 72, "wdth" 100, "GRAD" 0;
+  font-optical-sizing: auto;
+}
+
+/* Body-size usage: ask for the text cut so stems do not go too fine. */
+.font-roboto-sairif-text {
+  font-family: var(--font-roboto-sairif);
+  font-variation-settings: "opsz" 20;
+  font-optical-sizing: auto;
+}
+
+/**
+ * .roboto-sairif-fire — the face wearing the Aztec Fuego Gradient.
+ *
+ * `color` is set first so the text stays legible if background-clip:text is
+ * unavailable; the clip is only applied where it is actually supported, which
+ * avoids the transparent-text failure mode.
+ */
+.roboto-sairif-fire {
+  font-family: var(--font-roboto-sairif);
+  font-variation-settings: "opsz" 80, "wdth" 100, "GRAD" 0;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  color: hsl(43 100% 55%);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .roboto-sairif-fire {
+    background: var(--gradient-aztec-fuego);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Keep the gradient inside each line box rather than stretching it over
+       the whole element, so multi-line headings read consistently. */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+/* Gradient text cannot also carry a text-shadow, so the ember glow is thrown
+   behind the element instead. */
+.roboto-sairif-fire-glow {
+  position: relative;
+  filter: drop-shadow(0 0 18px hsl(16 100% 50% / 0.45));
+}
+
+/* Ceremonial lockup: wide-tracked caps, the house voice for eyebrows and
+   wordmarks. Cinzel is already all-cap in feel, so this leans into it. */
+.roboto-sairif-lockup {
+  font-family: var(--font-roboto-sairif);
+  font-variation-settings: "opsz" 96;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* The real italic: obliqued Cinzel caps and Roboto Slab digits over the
+   genuine Roboto Serif Italic lowercase. No synthesis, so it survives outside
+   the browser. */
+.roboto-sairif-italic {
+  font-family: var(--font-roboto-sairif);
+  font-style: italic;
+  font-synthesis-style: none;
+}
+
+/* ── System-wide headings ──────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72, "wdth" 100, "GRAD" 0;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: 0;
+}
