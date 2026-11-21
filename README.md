@@ -1,14 +1,10 @@
 # Roboto Sairif
 
-Brand display face for **Roboto SAI** — *Fuego Eterno*.
-
-Upstream repository: https://github.com/Roboto-SAI-LLC/RobotoSairif
-
 A composite variable font assembled from three open sources:
 
 | Range | Source | Why |
 |---|---|---|
-| `A–Z` and every other capital Cinzel draws (`Æ Ð Ø Þ Ą Č Ď Đ Ě Ħ Ŀ Ł Ň Ŋ Œ Ř Š Ť Ŧ Ų Ž Δ Ω`, the Ohm sign) | **Cinzel**, at the weight whose strokes match Roboto Serif's | Monumental Roman capitals — the ceremonial voice of the brand — as sturdy as the lowercase beside them |
+| `A–Z` and every other capital Cinzel draws (`Æ Ð Ø Þ Ą Č Ď Đ Ě Ħ Ŀ Ł Ň Ŋ Œ Ř Š Ť Ŧ Ų Ž Δ Ω`, the Ohm sign) | **Cinzel**, at the weight whose strokes match Roboto Serif's | Monumental Roman capitals, as sturdy as the lowercase beside them |
 | capitals Cinzel has no design for (most Cyrillic, `Ǎ Ơ Ư Ə ẞ`…) | **Roboto Serif**, unchanged | Their own shapes and weight; the Cinzel capitals are matched to them |
 | `0–9` (U+0030–0039) | **Roboto Slab** | Geometric slab numerals with real presence at display sizes |
 | everything else | **Roboto Serif** | Optical-size-tuned serif for lowercase, punctuation, Latin-Ext, Cyrillic, Greek |
@@ -19,7 +15,7 @@ Accented capitals (`Á Ñ Ç Ǿ Ё`…) are composites over those letters, so th
 
 ## What this repo adds
 
-The Claude Design project defined Roboto Sairif with four `@font-face` rules split by
+Roboto Sairif was previously defined with four `@font-face` rules split by
 `unicode-range`. That is a rendering trick, not a font — it produces **no binary**, so the
 face could not be installed, used in Figma or native apps, embedded in a PDF or a Word
 document, or shipped to anything that isn't a browser. It also made every word pull three
@@ -53,12 +49,12 @@ x-height 518. Nine named instances per style (Thin → Black).
 ```
 
 ```css
-.chat-header { font-family: var(--font-roboto-sairif); }
+.page-title { font-family: var(--font-roboto-sairif); }
 ```
 
 ```html
-<h1 class="roboto-sairif-fire">Roboto SAI</h1>
-<p  class="font-roboto-sairif">Session 929</p>
+<h1 class="roboto-sairif-fire">Roboto Sairif</h1>
+<p  class="font-roboto-sairif">Sample text</p>
 ```
 
 | Name | What it does |
@@ -90,10 +86,10 @@ python -m http.server 8765
   (extending Cinzel past its drawn weights made the heaviest capitals collide, and the
   spacing correction then held pairs apart down to 700). Below ~300 they hold Cinzel's
   lightest drawn weight (its Regular). Numerals and lowercase thin all the way to 100.
-  The brand uses 550 at most for headings — Cinzel's R gets heavy past that.
+  Use 550 at most for headings — Cinzel's R gets heavy past that.
 - **Capitals and numerals ignore `opsz`.** Neither Cinzel nor Roboto Slab has an
   optical-size design. Only the Roboto Serif glyphs respond.
-- **`wdth` and `GRAD` are gone.** Every brand recipe pinned them to their defaults, so they
+- **`wdth` and `GRAD` are gone.** Every existing recipe pinned them to their defaults, so they
   were baked in — which roughly halved the file size. Rules that still list them are
   harmless; an unknown axis is ignored. Rebuild with `--keep-all-axes` if you ever need them.
 - **The italic is real.** Cinzel and Roboto Slab are sheared to Roboto Serif Italic's −10°
@@ -122,32 +118,6 @@ python -m http.server 8765
 - **Typed-separately accents land on the letter.** An accent entered as its own character
   (`A` + U+0301) is placed by anchors, which now sit where the designers put them on each
   re-drawn capital.
-
----
-
-## Dropping it into the design system
-
-`dist/` is a copy-paste bundle for the Claude Design project
-(`Roboto SAI Design System-handoff/roboto-sai-design-system/project/`):
-
-```
-dist/colors_and_type.css              ← replaces the project file
-dist/fonts/RobotoSairif-*.{ttf,woff2} ← add to project/fonts/
-dist/preview/type-roboto-sairif.html  ← replaces the Type card
-```
-
-`dist/colors_and_type.css` is the project's own stylesheet with only the Roboto Sairif
-pieces swapped — every colour, spacing, radius and shadow token is passed through
-untouched. Regenerate it after any Claude Design export:
-
-```bash
-python tools/patch_design_system_css.py
-```
-
-For **roboto-sai.com** (`Roboto-SAI-LLC/roboto-sai.com`, `apps/web/src`): copy the four font
-files into the web app's font directory, merge the two `@font-face` rules and the utility
-classes into `index.css`, and drop the old four `unicode-range` rules. `--font-display` and
-`--font-roboto-sairif` keep their existing names, so nothing downstream needs to change.
 
 ---
 
@@ -218,7 +188,7 @@ provenance by outline point count, cap-line alignment, ink area across both axes
 italic posture, composite advances and diacritic drift; every capital's provenance
 (Cinzel's, at the matched weight, where Cinzel draws it; Roboto Serif's own, unchanged,
 otherwise); anchor placement; the spacing of all 2,028 capital/lowercase pairs at seven
-weight/size combinations — including 550 at opsz 144, what roboto-sai.com's headings use —
+weight/size combinations —
 on and between the correction's grid points — off-target
 distribution and any collision visible at that size; and the capitals' stroke weight — the
 H stem against the l stem, within 5% of Roboto Serif's own ratio at seven weight/size points
@@ -235,16 +205,4 @@ Cinzel are OFL, and the OFL requires derivatives to stay OFL. Roboto Slab is Apa
 Commercial use is explicitly permitted: bundle it in products, embed it in apps and
 documents, use it in brand and marketing. The font files themselves may not be sold on
 their own, and must travel with the licence. No upstream project declares a Reserved Font
-Name, so naming the derivative "Roboto Sairif" is fine on the copyright side.
-
-> **Trademark — worth a lawyer's five minutes before this goes on products.**
-> The source fonts state that *"Roboto is a registered trademark of Google, Inc."* and
-> *"Roboto Slab is a trademark of Google."* Copyright licences do not grant trademark
-> rights — Apache 2.0 §6 excludes them explicitly, and the OFL is silent. So the OFL lets
-> you build and ship this font, but neither licence authorises building a **business brand**
-> on a name containing "Roboto". That is a trademark question, not a licensing one, and the
-> exposure grows the more the name is used commercially. If it becomes a concern, the fix is
-> cheap and local: change `FAMILY` / `PS_FAMILY` in `tools/build_roboto_sairif.py`, rerun,
-> and update `--font-roboto-sairif`. Everything else is unaffected.
->
-> This is a flag, not legal advice.
+Name.
