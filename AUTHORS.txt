@@ -1,7 +1,7 @@
-Roberto Villarreal Martinez (Roboto SAI(https://github.com/Roboto-SAI-LLC/RobotoSairif))
+# Roboto Sairif authors
+# https://github.com/Roboto-SAI-LLC/RobotoSairif
 
-Upstream projects whose outlines are included:
+Roberto Villarreal Martinez (Roboto SAI)
 
-The Roboto Serif Project Authors (https://github.com/googlefonts/RobotoSerif)
-The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
-The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)
+# Copyright notices for the open-source outlines Roboto Sairif includes
+# are kept in OFL.txt, as its license requires.
