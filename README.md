@@ -76,7 +76,7 @@ python -m http.server 8765
 
 ## Licence
 
-Roboto Sairif is © 2026 Roberto Villarreal Martinez (Roboto SAI) and is released under the
+Roboto Sairif is © 2026 Roboto SAI LLC and is released under the
 **SIL Open Font License 1.1** — see [`OFL.txt`](OFL.txt).
 
 You may use it commercially: bundle it in products, embed it in apps and documents, use it in

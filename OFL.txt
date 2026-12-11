@@ -2,7 +2,7 @@ ROBOTO SAIRIF
 The variable serif of Roboto SAI
 https://github.com/Roboto-SAI-LLC/RobotoSairif
 
-Copyright (c) 2026, Roberto Villarreal Martinez (Roboto SAI)
+Copyright (c) 2026, Roboto SAI LLC
 (https://github.com/Roboto-SAI-LLC/RobotoSairif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
