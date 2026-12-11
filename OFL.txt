@@ -1,3 +1,20 @@
+ROBOTO SAIRIF
+The variable serif of Roboto SAI
+https://github.com/Roboto-SAI-LLC/RobotoSairif
+
+Copyright (c) 2026, Roberto Villarreal Martinez (Roboto SAI)
+(https://github.com/Roboto-SAI-LLC/RobotoSairif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+Third-party notices
+-------------------
+Roboto Sairif contains outlines from three open-source fonts. The license
+requires every copy to keep their copyright notices:
+
 Copyright (c) 2020, The Roboto Serif Project Authors
 (https://github.com/googlefonts/RobotoSerif)
 
@@ -6,18 +23,9 @@ Copyright (c) 2020, The Cinzel Project Authors
 
 Copyright (c) 2018, The Roboto Slab Project Authors
 (https://github.com/googlefonts/robotoslab)
-Roboto Slab is licensed under the Apache License, Version 2.0 -- see
-LICENSE-APACHE-2.0.txt. Its numerals are included in this font software.
-
-Copyright (c) 2026, Roberto Villarreal Martinez (Roboto SAI),
-for the "Roboto Sairif" composite.
-
-None of the upstream projects declare a Reserved Font Name, so this
-derivative may carry its own name.
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+The numerals come from Roboto Slab, which is licensed under the Apache
+License, Version 2.0 (see LICENSE-APACHE-2.0.txt). They were modified for
+Roboto Sairif: scaled to its cap height, and slanted in the italic.
 
 
 -----------------------------------------------------------
